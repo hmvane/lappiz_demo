@@ -6,103 +6,81 @@ Aplicación web desarrollada como prueba técnica para la gestión de interesado
 
 Este proyecto permite:
 
-Registrar personas interesadas en una demo
-Visualizar la lista de interesados
-Consumir una API REST desarrollada en Node.js (Express)
+* Registrar personas interesadas en una demo
+* Visualizar la lista de interesados
+* Consumir una API REST desarrollada en Node.js (Express)
 
 Se implementó una arquitectura escalable basada en buenas prácticas de desarrollo frontend.
 
 ## Tecnologías utilizadas
 
-Next.js (App Router)
-React
-TypeScript
-TailwindCSS
-React Hook Form
-Zod
+* Next.js (App Router)
+* React
+* TypeScript
+* TailwindCSS
+* React Hook Form
+* Zod
 
 ## Arquitectura del proyecto
 
-El proyecto sigue una estructura modular y escalable:
-
 ```
 src/
-├── app/              # Rutas de la aplicación
-├── components/       # Componentes reutilizables
-│   ├── ui/           # Componentes genéricos
-│   └── people/       # Componentes del dominio
-├── hooks/            # Lógica reutilizable (custom hooks)
-├── services/         # Comunicación con API
-├── types/            # Tipos globales
-└── lib/              # Utilidades y configuración
+├── app/
+├── components/
+│   ├── ui/
+│   └── people/
+├── hooks/
+├── services/
+├── types/
+└── lib/
 ```
-
-### Principios aplicados
-
-Separación de responsabilidades
-Reutilización de componentes
-Tipado fuerte con TypeScript
-Manejo de estado desacoplado (custom hooks)
 
 ## Instalación y ejecución
 
-### 1. Clonar repositorio
+Clonar repositorio
+* git clone https://github.com/hmvane/lappiz-demo.git 
+* cd lappiz-demo
 
-git clone https://github.com/hmvane/lappiz-demo.git
-cd lappiz-demo
-
-### 2. Instalar dependencias
-
+```bash
 npm install
-
-### 3. Ejecutar proyecto
-
-npm run dev
+npm run dev -- -p 3001
+```
 
 Aplicación disponible en:
-http://localhost:3000
-
-## Configuración del Backend
-
-Este frontend consume una API REST desarrollada en Node.js (Express).
-
-Asegúrate de tener el backend corriendo en:
 
 http://localhost:3001
 
-Endpoints utilizados:
+## Configuración del Backend
 
-`GET /getPeople`
-`POST /addPerson`
+Asegúrate de tener el backend corriendo en:
 
-## Funcionalidades implementadas
+http://localhost:3000
 
-Registro de usuarios (nombre y correo)
-Validación de formulario con Zod
-Consumo de API REST
-Renderizado dinámico de lista
-Manejo de estado con hooks personalizados
-Indicador de carga (loading state)
+## Endpoints utilizados
 
-## Buenas prácticas aplicadas
+* GET /people/getPeople
+* POST /people/addPerson
 
-Código modular y escalable
-Separación entre UI, lógica y servicios
-Uso de tipado estricto
-Validación robusta de datos
-Commits estructurados
+## Funcionalidades
 
-## Mejoras futuras
+* Registro de usuarios (nombre y correo)
+* Validación de formulario con Zod
+* Consumo de API REST
+* Renderizado dinámico de lista
+* Manejo de estado con hooks personalizados
+* Indicador de carga
 
-Manejo de errores más robusto (UI feedback)
-Implementación de notificaciones (toasts)
-Pruebas unitarias
-Persistencia con base de datos
+## Buenas prácticas
 
-##  Autor
+* Separación de responsabilidades
+* Reutilización de componentes
+* Tipado fuerte con TypeScript
+* Validación robusta de datos
+
+## Autor
 
 Desarrollado por: **Heidy Vanegas Suazo**
 
 ## Nota
 
-Inicialmente el backend fue desarrollado en FastAPI, pero se adaptó a Node.js para cumplir con los requerimientos de la prueba técnica.
+Frontend desarrollado como parte de una prueba técnica.

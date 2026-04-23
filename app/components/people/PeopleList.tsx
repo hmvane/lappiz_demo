@@ -1,4 +1,4 @@
-import { Person } from "../../types/Person";
+import { Person } from "../../types/person";
 import { PersonCard } from "./PersonCard";
 
 interface Props {

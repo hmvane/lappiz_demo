@@ -1,9 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Person } from "../../types/Person";
+import { Person } from "../../types/person";
 import { Input } from "../iu/Input";
 import { Button } from "../iu/Button";
 
@@ -20,6 +21,8 @@ interface Props {
 }
 
 export const PersonForm = ({ onSubmit, loading }: Props) => {
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
   const {
     register,
     handleSubmit,
@@ -31,18 +34,21 @@ export const PersonForm = ({ onSubmit, loading }: Props) => {
 
   const submit = async (data: FormData) => {
     try {
+      setErrorMessage(null);
       await onSubmit(data);
       reset();
-    } catch {
-      // no resetear si hay error
+    } catch (error: any) {
+      setErrorMessage(error.message);
     }
   };
 
   return (
     <form onSubmit={handleSubmit(submit)} className="mb-6">
+
       <div className="mb-3">
         <Input
           placeholder="Nombre Completo"
+          autoComplete="name"
           {...register("name")}
           error={errors.name?.message}
         />
@@ -51,15 +57,20 @@ export const PersonForm = ({ onSubmit, loading }: Props) => {
       <div className="mb-3">
         <Input
           placeholder="Correo Electrónico"
+          autoComplete="email"
           {...register("email")}
           error={errors.email?.message}
         />
       </div>
 
-      <Button
-        type="submit"
-        disabled={loading}>
-        {loading ? "Guardando..." : "Registrar"}
+      {errorMessage && (
+        <p className="text-red-500 text-sm mb-2">
+          {errorMessage}
+        </p>
+      )}
+
+      <Button type="submit" loading={loading}>
+        Registrar
       </Button>
     </form>
   );

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getPeople, addPerson } from "../services/people.service";
-import { Person } from "../types/Person";
+import { Person } from "../types/person";
 
 export const usePeople = () => {
   const [people, setPeople] = useState<Person[]>([]);
